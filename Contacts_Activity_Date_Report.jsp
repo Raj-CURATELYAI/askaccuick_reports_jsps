@@ -1,5 +1,25 @@
 <%@ page import="java.util.*,java.sql.*,java.io.*,java.net.*,java.util.Date,java.util.regex.Pattern,java.util.regex.*,java.text.*,Accuick.*" %>
 <%@include file="../Log/Log.jsp"%>
+<%--
+    Contacts_Activity_Date_Report.jsp
+    ==================================
+    Purpose: Displays contact activity (calls, emails, meetings) within a date range.
+    
+    Parameters:
+    - date, date1: Start and end date range for filtering activities
+    - company: Filter by company ID(s)
+    - recr, recrName, recrId: Filter by recruiter/account manager
+    - action: Trigger for data retrieval (e.g., "Search")
+    
+    Features:
+    - Date range selection for activity reports
+    - Company and recruiter filtering
+    - Export to Excel functionality
+    - Displays activity breakdown: Calls, Emails, Meetings
+    
+    Author: [Original Developer]
+    Last Updated: July 2026
+--%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -210,19 +230,31 @@ var recrNameFromJsp = '<%=recrName%>';
 </html>
 
 <%!
+    /**
+     * Replaces null or empty string values with empty string
+     * Handles common null representations: null, "null", "Select an outcome", "0"
+     * @param val The string value to check
+     * @return Empty string if value is null/empty, otherwise the original value
+     */
 	public String replaceNull(String val){
 		
 		if(val == null || val.equals("null") || val.equals("Select an outcome") || val.equals("0")) val ="";
 		return val;
-}
-public String getActivity(String val){
-
-	if(val != null ){
-		if(val.equals("1")) val ="Log a call";
-		if(val.equals("2")) val ="Log an email";
-		if(val.equals("3") || val.equals("4") ) val ="Log a meeting";
-		if(val.equals("5")  ) val ="Log a reqcall";
 	}
-	return val;
-}
+    
+    /**
+     * Converts activity type codes to human-readable labels
+     * @param val Activity type code (1=Call, 2=Email, 3/4=Meeting, 5=Reqcall)
+     * @return Human-readable activity description
+     */
+	public String getActivity(String val){
+
+		if(val != null ){
+			if(val.equals("1")) val ="Log a call";
+			if(val.equals("2")) val ="Log an email";
+			if(val.equals("3") || val.equals("4") ) val ="Log a meeting";
+			if(val.equals("5")  ) val ="Log a reqcall";
+		}
+		return val;
+	}
 %>
